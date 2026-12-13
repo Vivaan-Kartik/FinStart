@@ -1049,16 +1049,13 @@ function handleSignup() {
   Auth.login(email, name); Modal.hideAll(); showToast('Welcome to FinStart! 🎉 Your free account is ready.'); unlockFreeModules();
 }
 function unlockFreeModules() {
+  // Free lessons are available without an account. Never remove the lesson
+  // cards' openLesson click handlers when a demo user logs in.
   document.querySelectorAll('.topic-card').forEach(card => {
     const tag = card.querySelector('.topic-tag');
     if (tag && tag.textContent.trim() === 'Free') {
-      tag.textContent = '✓ Unlocked';
-      tag.style.background = 'rgba(46,160,67,0.12)';
-      tag.style.color = '#2ea043';
-      // Remove the modal popup — clicking now does nothing (content is inline)
-      card.onclick = null;
-      card.style.cursor = 'default';
-      card.style.borderColor = 'rgba(46,160,67,0.25)';
+      tag.textContent = 'Free';
+      card.style.cursor = 'pointer';
     }
   });
 }
